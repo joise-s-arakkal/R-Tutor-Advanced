@@ -1,0 +1,48 @@
+<!-- syllabus/mod-2/functions_and_packages.html -->
+
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>Functions and Packages</h2>
+    </div>
+    <div class="card-body">
+        <h3>Overview</h3>
+        <p>Learn how to create and use functions, as well as how to manage and use packages in R.</p>
+        
+        <h3>Creating Functions</h3>
+        <p>Define your own functions using the `function` keyword.</p>
+        <pre><code class="language-r"># Define a function
+add_numbers <- function(a, b) {
+    return(a + b)
+}
+
+# Call the function
+result <- add_numbers(3, 5)
+print(result)</code></pre>
+        
+        <h3>Using Packages</h3>
+        <p>Install and load packages to extend R's functionality.</p>
+        <pre><code class="language-r"># Install a package
+install.packages("ggplot2")
+
+# Load a package
+library(ggplot2)</code></pre>
+        
+        <h3>Creating Custom Packages</h3>
+        <p>Create your own packages to share and reuse your code.</p>
+        <pre><code class="language-r"># Create a new package
+usethis::create_package("my_package")
+
+# Add functions to the package
+# Navigate to the R folder in your package directory and create R scripts
+# For example, create a file named `utils.R` and add functions there
+
+# Build and install the package
+devtools::build()
+devtools::install()</code></pre>
+        
+        <div class="mt-4">
+            <a href="#" class="btn btn-success">View Exercise: Functions and Packages</a>
+            <a href="#" class="btn btn-secondary disabled">Next Tutorial: Advanced Topics</a>
+        </div>
+    </div>
+</div>

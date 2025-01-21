@@ -1,0 +1,53 @@
+<!-- templates/ai_assistance_widget.html -->
+<div id="ai-assistant" class="ai-assistant">
+    <div id="ai-chat-box" class="ai-chat-box">
+        <div id="ai-loading-indicator" style="display:none;">Loading...</div>
+    </div>
+    <div class="ai-input-group">
+        <input type="text" id="ai-user-input" class="ai-form-control" placeholder="Type your message here...">
+        <button id="ai-send-button" class="ai-btn ai-btn-primary">Send</button>
+    </div>
+</div>
+<div class="ai-assistant-box d-flex flex-row justify-content-end ">
+    <button id="ai-toggle-button" class="ai-toggle-btn">
+        <img src="/static/img/robot-svgrepo-com.svg" width="20px" height="30px" alt="" srcset="">
+    </button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+<script type="text/javascript" charset="utf-8">
+    document.addEventListener('DOMContentLoaded', (event) => {
+        var socket = io.connect('http://' + document.domain + ':' + location.port);
+        var aiChatBox = document.getElementById('ai-chat-box');
+        var aiToggleButton = document.getElementById('ai-toggle-button');
+        var aiAssistant = document.getElementById('ai-assistant');
+
+        aiToggleButton.onclick = function() {
+            aiAssistant.classList.toggle('active');
+        };
+
+        document.getElementById('ai-send-button').onclick = function() {
+            var userInput = document.getElementById('ai-user-input').value;
+            if (userInput.trim() === "") {
+                alert("Please enter a message.");
+                return;
+            }
+            socket.emit('send_message', {user_input: userInput});
+            aiChatBox.innerHTML += `<div class="message user-message">${userInput}</div>`;
+            document.getElementById('ai-user-input').value = '';
+            aiChatBox.scrollTop = aiChatBox.scrollHeight; // Auto-scroll to bottom
+            document.getElementById('ai-loading-indicator').style.display = 'block'; // Show loading indicator
+        };
+
+        socket.on('receive_message', function(data) {
+            var lastMessageDiv = aiChatBox.lastElementChild;
+            if (!lastMessageDiv || !lastMessageDiv.classList.contains('ai-message')) {
+                aiChatBox.innerHTML += `<div class="message ai-message"></div>`;
+                lastMessageDiv = aiChatBox.lastElementChild;
+            }
+            lastMessageDiv.textContent += data.message;
+            aiChatBox.scrollTop = aiChatBox.scrollHeight; // Auto-scroll to bottom
+            document.getElementById('ai-loading-indicator').style.display = 'none'; // Hide loading indicator
+        });
+    });
+</script>

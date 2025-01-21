@@ -1,0 +1,51 @@
+<!--index.html-->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section jumbotron jumbotron-fluid">
+    <div class="container">
+        <h1 class="display-4">Welcome to the R Programming Learning Platform</h1>
+        <p class="lead">Explore tutorials, practice exercises, and interact with our AI-powered chatbot!</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('tutorials') }}" role="button">Get Started with Tutorials</a>
+        <a class="btn btn-success btn-lg" href="{{ url_for('exercises') }}" role="button">Try Exercises</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">Tutorials</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Learn R programming through detailed tutorials covering various topics.</p>
+                    <a href="{{ url_for('tutorials') }}" class="btn btn-primary">View Tutorials</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">Exercises</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Practice what you've learned with interactive exercises.</p>
+                    <a href="{{ url_for('exercises') }}" class="btn btn-success">Do Exercises</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header">
+                    <h4 class="my-0 font-weight-normal">AI Integration</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Enhance your learning experience with our AI-powered chatbot.</p>
+                    <a href="{{ url_for('ai_integration') }}" class="btn btn-info">Explore AI Integration</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

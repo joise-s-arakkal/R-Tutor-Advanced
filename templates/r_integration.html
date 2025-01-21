@@ -1,0 +1,67 @@
+<!-- r_integration.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <section id="code-editor">
+        <h2>Try it Yourself</h2>
+        <!-- CodeMirror textarea -->
+        <textarea id="code-area" placeholder="Write R code here..."></textarea>
+    </section>
+    <div class="mt-2">
+        <button onclick="runRCode()">Run</button>
+    </div>
+    
+    <div class="mt-2">
+        <pre id="output"></pre>
+    </div>
+        
+
+</div>
+
+<!-- Initialize CodeMirror -->
+<script>
+    var editor = CodeMirror.fromTextArea(document.getElementById("code-area"), {
+        mode: "r",                      // Syntax highlighting for R
+        theme: "dracula",               // Choose a theme
+        lineNumbers: true,              // Show line numbers
+        matchBrackets: true,            // Highlight matching brackets
+        indentUnit: 4,                  // Set indentation size
+        tabMode: "indent",              // Tab behavior
+        lineWrapping: true,             // Wrap long lines
+        extraKeys: {
+        "Ctrl-Space": "autocomplete"
+    }
+    });
+
+    // Function to run R code (already included in previous example)
+    function runRCode() {
+        const code = editor.getValue();
+        const outputArea = document.getElementById("output");
+
+        if (!code.trim()) {
+            outputArea.textContent = "Please enter some R code.";
+            return;
+        }
+
+        fetch("/run-r-code", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ code: code })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result) {
+                outputArea.textContent = `${data.result}`;
+            } else if (data.error) {
+                outputArea.textContent = `Error: ${data.error}`;
+            }
+        })
+        .catch(error => {
+            outputArea.textContent = `Error: ${error.message}`;
+        });
+    }
+</script>
+{% endblock %}

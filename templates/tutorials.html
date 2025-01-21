@@ -1,0 +1,86 @@
+<!-- tutorials.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-3">
+        <h3>Progress</h3>
+        <div class="progress mb-3">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 33%;" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">33%</div>
+        </div>
+        <h5>Completed Topics</h5>
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center" onclick="loadLesson('/mod-1/introduction_to_r.html')">
+                Introduction to R
+                <span class="badge badge-success">✓</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center" onclick="loadLesson('/mod-1/data_structures.html')">
+                Data Structures
+                <span class="badge badge-secondary">⌛</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center" onclick="loadLesson('/mod-2/control_structures.html')">
+                Control Structures
+                <span class="badge badge-secondary">⌛</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center" onclick="loadLesson('/mod-2/functions_and_packages.html')">
+                Functions and Pakages
+                <span class="badge badge-secondary">⌛</span>
+            </li>
+
+            <!-- Add more topics here -->
+        </ul>
+    </div>
+    <div class="col-md-9">
+        <div id="lesson-content" class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h2>Introduction to R</h2>
+            </div>
+            <div class="card-body">
+                <h3>Overview</h3>
+                <p>Learn the basics of R programming, including installation, syntax, and basic operations.</p>
+                
+                <h3>Installation</h3>
+                <p>To get started with R, you need to install R and RStudio:</p>
+                <ul>
+                    <li><a href="https://cran.r-project.org/" target="_blank">Download R</a></li>
+                    <li><a href="https://www.rstudio.com/products/rstudio/download/" target="_blank">Download RStudio</a></li>
+                </ul>
+                
+                <h3>Syntax Basics</h3>
+                <p>Here are some basic syntax examples in R:</p>
+                <pre><code class="language-r"># Print "Hello, World!"
+print("Hello, World!")
+
+# Assign a value to a variable
+x <- 10
+
+# Perform arithmetic operations
+y <- x + 5
+print(y)</code></pre>
+                
+                <h3>Basic Operations</h3>
+                <p>Learn how to perform basic operations such as arithmetic, logical, and relational operations.</p>
+                
+                <div class="mt-4">
+                    <a href="#" class="btn btn-success">View Exercise: Basic Syntax</a>
+                    <a href="#" class="btn btn-secondary disabled">Next Tutorial: Data Structures</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadLesson(lessonPath) {
+        fetch(`/load-lesson/${lessonPath}`)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('lesson-content').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading lesson:', error));
+    }
+</script>
+
+{% endblock %}
