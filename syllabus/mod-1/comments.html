@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Comments</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">
+                <h2>R Comments</h2>
+            </div>
+            <div class="card-body">
+                <h3>Comments</h3>
+                <p>Comments can be used to explain R code, and to make it more readable. It can also be used to prevent execution when testing alternative code.</p>
+                <p>Comments start with a <code>#</code>. When executing code, R will ignore anything that starts with <code>#</code>.</p>
+                
+                <h4>Example: Comment before a line of code</h4>
+                <pre><code class="language-r"># This is a comment
+"Hello World!"</code></pre>
+                
+                <h4>Example: Comment at the end of a line of code</h4>
+                <pre><code class="language-r">"Hello World!" # This is a comment</code></pre>
+                
+                <p>Comments do not have to be text to explain the code; they can also be used to prevent R from executing the code:</p>
+                
+                <h4>Example: Prevent execution</h4>
+                <pre><code class="language-r"># "Good morning!"
+"Good night!"</code></pre>
+                
+                <h3>Multiline Comments</h3>
+                <p>Unlike other programming languages, such as Java, there is no syntax in R for multiline comments. However, we can just insert a <code>#</code> for each line to create multiline comments:</p>
+                
+                <h4>Example: Multiline comment</h4>
+                <pre><code class="language-r"># This is a comment
+# written in
+# more than just one line
+"Hello World!"</code></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
