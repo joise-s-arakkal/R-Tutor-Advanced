@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Comments</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">
+                <h2>R Comments</h2>
+            </div>
+            <div class="card-body">
+                <h3>Comments</h3>
+                <p>Comments can be used to explain R code, and to make it more readable. It can also be used to prevent execution when testing alternative code.</p>
+                <p>Comments start with a <code>#</code>. When executing code, R will ignore anything that starts with <code>#</code>.</p>
+                
+                <h4>Example: Comment before a line of code</h4>
+                <pre><code class="language-r"># This is a comment
+"Hello World!"</code></pre>
+                
+                <h4>Example: Comment at the end of a line of code</h4>
+                <pre><code class="language-r">"Hello World!" # This is a comment</code></pre>
+                
+                <p>Comments do not have to be text to explain the code; they can also be used to prevent R from executing the code:</p>
+                
+                <h4>Example: Prevent execution</h4>
+                <pre><code class="language-r"># "Good morning!"
+"Good night!"</code></pre>
+                
+                <h3>Multiline Comments</h3>
+                <p>Unlike other programming languages, such as Java, there is no syntax in R for multiline comments. However, we can just insert a <code>#</code> for each line to create multiline comments:</p>
+                
+                <h4>Example: Multiline comment</h4>
+                <pre><code class="language-r"># This is a comment
+# written in
+# more than just one line
+"Hello World!"</code></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Concatenate Elements</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h2>R Concatenate Elements</h2>
+            </div>
+            <div class="card-body">
+                <h3>Concatenating Elements</h3>
+                <p>You can concatenate, or join, two or more elements by using the <code>paste()</code> function.</p>
+                
+                <h4>Example: Combining Text and a Variable</h4>
+                <pre><code class="language-r">text <- "awesome"
+
+paste("R is", text)</code></pre>
+                
+                <h4>Example: Combining Two Variables</h4>
+                <pre><code class="language-r">text1 <- "R is"
+text2 <- "awesome"
+
+paste(text1, text2)</code></pre>
+                
+                <h3>Mathematical Operations on Numbers</h3>
+                <p>For numbers, the <code>+</code> character works as a mathematical operator:</p>
+                
+                <h4>Example</h4>
+                <pre><code class="language-r">num1 <- 5
+num2 <- 10
+
+num1 + num2</code></pre>
+                
+                <h3>Combining Strings and Numbers</h3>
+                <p>If you try to combine a string (text) and a number, R will give you an error:</p>
+                
+                <h4>Example</h4>
+                <pre><code class="language-r">num <- 5
+text <- "Some text"
+
+num + text</code></pre>
+                
+                <h4>Result:</h4>
+                <pre><code>Error in num + text : non-numeric argument to binary operator</code></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Multiple Variables</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h2>R Multiple Variables</h2>
+            </div>
+            <div class="card-body">
+                <h3>Assigning the Same Value to Multiple Variables</h3>
+                <p>R allows you to assign the same value to multiple variables in one line:</p>
+                
+                <h4>Example</h4>
+                <pre><code class="language-r"># Assign the same value to multiple variables in one line
+var1 <- var2 <- var3 <- "Orange"
+
+# Print variable values
+var1
+var2
+var3</code></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<!-- syllabus/mod-1/variable_names.html -->
+
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Variable Names (Identifiers)</h2>
+    </div>
+    <div class="card-body">
+        <h3>Variable Names</h3>
+        <p>A variable can have a short name (like x and y) or a more descriptive name (age, carname, total_volume). Rules for R variables are:</p>
+        <ul>
+            <li>A variable name must start with a letter and can be a combination of letters, digits, period (.) and underscore (_). If it starts with a period (.), it cannot be followed by a digit.</li>
+            <li>A variable name cannot start with a number or underscore (_).</li>
+            <li>Variable names are case-sensitive (age, Age and AGE are three different variables).</li>
+            <li>Reserved words cannot be used as variables (TRUE, FALSE, NULL, if...).</li>
+        </ul>
+
+        <h3>Legal Variable Names</h3>
+        <pre><code class="language-r"># Legal variable names:
+myvar <- "John"
+my_var <- "John"
+myVar <- "John"
+MYVAR <- "John"
+myvar2 <- "John"
+.myvar <- "John"</code></pre>
+
+        <h3>Illegal Variable Names</h3>
+        <pre><code class="language-r"># Illegal variable names:
+2myvar <- "John"
+my-var <- "John"
+my var <- "John"
+_my_var <- "John"
+my_v@ar <- "John"
+TRUE <- "John"</code></pre>
+
+        <p>Remember that variable names are case-sensitive!</p>
+
+        <div class="mt-4">
+            <a href="#" class="btn btn-success">View Exercise: Variable Names</a>
+            <a href="#" class="btn btn-secondary disabled">Next Tutorial: Data Structures</a>
+        </div>
+    </div>
+</div>
