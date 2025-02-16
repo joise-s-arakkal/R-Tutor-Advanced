@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>R Programming Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        h2 { color: #2c3e50; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>R Programming Guide</h1>
+    
+    <h2>R Vectors</h2>
+    <p>A vector is simply a list of items that are of the same type.</p>
+    <h3>Example</h3>
+    <pre>
+fruits <- c("banana", "apple", "orange")
+fruits
+    </pre>
+    
+    <h2>Vector Length</h2>
+    <pre>
+fruits <- c("banana", "apple", "orange")
+length(fruits)
+    </pre>
+    
+    <h2>Sort a Vector</h2>
+    <pre>
+fruits <- c("banana", "apple", "orange", "mango", "lemon")
+numbers <- c(13, 3, 5, 7, 20, 2)
+sort(fruits)
+sort(numbers)
+    </pre>
+    
+    <h2>Access Vectors</h2>
+    <pre>
+fruits <- c("banana", "apple", "orange")
+fruits[1]
+    </pre>
+    
+    <h2>Change an Item</h2>
+    <pre>
+fruits <- c("banana", "apple", "orange", "mango", "lemon")
+fruits[1] <- "pear"
+fruits
+    </pre>
+    
+    <h2>Repeat Vectors</h2>
+    <pre>
+repeat_each <- rep(c(1,2,3), each = 3)
+repeat_each
+    </pre>
+    
+    <h2>Generating Sequenced Vectors</h2>
+    <pre>
+numbers <- seq(from = 0, to = 100, by = 20)
+numbers
+    </pre>
+    
+    <h2>R Lists</h2>
+    <p>A list in R can contain many different data types inside it. A list is a collection of data which is ordered and changeable.</p>
+    
+    <h3>Example</h3>
+    <pre>
+thislist <- list("apple", "banana", "cherry")
+thislist
+    </pre>
+    
+    <h2>Access Lists</h2>
+    <pre>
+thislist[1]
+    </pre>
+    
+    <h2>Change Item Value</h2>
+    <pre>
+thislist[1] <- "blackcurrant"
+thislist
+    </pre>
+    
+    <h2>List Length</h2>
+    <pre>
+length(thislist)
+    </pre>
+    
+    <h2>Check if Item Exists</h2>
+    <pre>
+"apple" %in% thislist
+    </pre>
+    
+    <h2>Add List Items</h2>
+    <pre>
+append(thislist, "orange")
+    </pre>
+    
+    <h2>Remove List Items</h2>
+    <pre>
+newlist <- thislist[-1]
+newlist
+    </pre>
+    
+    <h2>Loop Through a List</h2>
+    <pre>
+for (x in thislist) {
+  print(x)
+}
+    </pre>
+    
+    <h2>Join Two Lists</h2>
+    <pre>
+list1 <- list("a", "b", "c")
+list2 <- list(1,2,3)
+list3 <- c(list1,list2)
+list3
+    </pre>
+</body>
+</html>
