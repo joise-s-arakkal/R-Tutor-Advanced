@@ -3,20 +3,24 @@
 
 {% block content %}
 <div class="container mt-4">
-    <section id="code-editor">
-        <h2>Try it Yourself</h2>
-        <!-- CodeMirror textarea -->
-        <textarea id="code-area" placeholder="Write R code here..."></textarea>
-    </section>
-    <div class="mt-2">
-        <button onclick="runRCode()">Run</button>
+    <div class="row">
+        <div class="mt-2 d-flex flex-row justify-content-start col-12">
+            <button class="m-1" onclick="runRCode()">Run</button>
+            <button class="m-1" onclick="explainRCode()">AI Explains</button>
+        </div>
+        <div class="col-9">
+            <section id="code-editor">
+                <!-- CodeMirror textarea -->
+                <textarea id="code-area" placeholder="Write R code here..."></textarea>
+            </section>
+        </div>
+        <div class="col-3 bg-secondary">
+            <div>
+                <pre id="output" class="text-white"></pre>
+            </div>
+        </div>
+        <div id="code-explain">Explanation of code here</div>
     </div>
-    
-    <div class="mt-2">
-        <pre id="output"></pre>
-    </div>
-        
-
 </div>
 
 <!-- Initialize CodeMirror -->
@@ -30,11 +34,11 @@
         tabMode: "indent",              // Tab behavior
         lineWrapping: true,             // Wrap long lines
         extraKeys: {
-        "Ctrl-Space": "autocomplete"
-    }
+            "Ctrl-Space": "autocomplete"
+        }
     });
 
-    // Function to run R code (already included in previous example)
+    // Function to run R code
     function runRCode() {
         const code = editor.getValue();
         const outputArea = document.getElementById("output");
@@ -55,6 +59,36 @@
         .then(data => {
             if (data.result) {
                 outputArea.textContent = `${data.result}`;
+            } else if (data.error) {
+                outputArea.textContent = `Error: ${data.error}`;
+            }
+        })
+        .catch(error => {
+            outputArea.textContent = `Error: ${error.message}`;
+        });
+    }
+
+    // Function to explain R code using AI
+    function explainRCode() {
+        const code = editor.getValue();
+        const outputArea = document.getElementById("code-explain");
+
+        if (!code.trim()) {
+            outputArea.textContent = "Please enter some R code...";
+            return;
+        }
+
+        fetch("/ai-explain-code", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ code: code })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.explanation) {
+                outputArea.textContent = `${data.explanation}`;
             } else if (data.error) {
                 outputArea.textContent = `Error: ${data.error}`;
             }

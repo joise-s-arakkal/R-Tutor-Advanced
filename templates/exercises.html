@@ -1,42 +1,98 @@
-<!--exercises.html-->
-
+<!-- exercises.html -->
 {% extends 'base.html' %}
 
 {% block content %}
 <div class="container mt-5">
     <h2 class="mb-4">Exercises</h2>
-    <form action="/submit_exercise" method="post" class="needs-validation" novalidate>
-        <div class="form-group">
-            <label for="exercise" class="form-label">Complete the following exercise:</label>
-            <textarea id="exercise" name="exercise" class="form-control" rows="10" required></textarea>
-            <div class="invalid-feedback">
-                Please provide your solution to the exercise.
-            </div>
+    <div id="exercise-content" class="card mb-3">
+        <div class="card-header bg-success text-white">
+            <h2 id="exercise-title">Try yourself😊</h2>
         </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-    </form>
+        <div class="card-body">
+            <div id="questions-container"></div>
+            <button id="submit-btn" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
 </div>
 
 <script>
-// Example starter JavaScript for disabling form submissions if there are invalid fields
-(function () {
-    'use strict';
+    let currentModule = 'mod-1'; // Default module
+    let questionsData = []; // To store the questions data
 
-    // Fetch all the forms we want to apply custom Bootstrap validation styles to
-    var forms = document.querySelectorAll('.needs-validation');
+    function loadExercise(module) {
+        fetch(`/load-exercise/${module}`)
+            .then(response => response.json())
+            .then(data => {
+                currentModule = module;
+                questionsData = data; // Store the questions data
+                displayQuestions(data);
+            })
+            .catch(error => console.error('Error loading exercise:', error));
+    }
 
-    // Loop over them and prevent submission
-    Array.prototype.slice.call(forms)
-        .forEach(function (form) {
-            form.addEventListener('submit', function (event) {
-                if (!form.checkValidity()) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-
-                form.classList.add('was-validated');
-            }, false);
+    function displayQuestions(questions) {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        questions.forEach((question, index) => {
+            const div = document.createElement('div');
+            div.className = 'mb-4';
+            div.innerHTML = `<strong>${index + 1}. ${question.question}</strong>`;
+            if (question.type === 'mcq') {
+                question.options.forEach(option => {
+                    const label = document.createElement('label');
+                    label.className = 'form-check-label';
+                    label.innerHTML = `
+                        <input type="radio" class="form-check-input" name="q${index}" value="${option.option}">
+                        ${option.option}
+                    `;
+                    div.appendChild(label);
+                });
+            } else if (question.type === 'fill_in_the_blank') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'form-control';
+                input.name = `q${index}`;
+                div.appendChild(input);
+            }
+            container.appendChild(div);
         });
-})();
+    }
+
+    document.getElementById('submit-btn').addEventListener('click', function() {
+        const questionsContainer = document.getElementById('questions-container');
+        const questions = Array.from(questionsContainer.children);
+        let score = 0;
+
+        questions.forEach((questionDiv, index) => {
+            let userAnswer = '';
+            let correctAnswer = questionsData[index].answer;
+
+            if (questionsData[index].type === 'mcq') {
+                const selectedOption = questionDiv.querySelector(`input[name=q${index}]:checked`);
+                if (selectedOption) {
+                    userAnswer = selectedOption.value;
+                }
+            } else if (questionsData[index].type === 'fill_in_the_blank') {
+                const inputField = questionDiv.querySelector(`input[name=q${index}]`);
+                if (inputField) {
+                    userAnswer = inputField.value.trim();
+                }
+            }
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                questionDiv.classList.add('bg-success');
+                questionDiv.classList.remove('bg-danger');
+                questionDiv.classList.add('text-white')
+            } else {
+                questionDiv.classList.add('bg-danger');
+                questionDiv.classList.remove('bg-success');
+                questionDiv.classList.add('text-white')
+            }
+        });
+    });
+
+    // Initial load of the exercise based on the module parameter
+    loadExercise(currentModule);
 </script>
 {% endblock %}

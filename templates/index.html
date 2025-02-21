@@ -6,25 +6,25 @@
     <div class="container">
         <h1 class="display-4">Welcome to the R Programming Learning Platform</h1>
         <p class="lead">Explore tutorials, practice exercises, and interact with our AI-powered chatbot!</p>
-        <a class="btn btn-primary btn-lg" href="{{ url_for('tutorials') }}" role="button">Get Started with Tutorials</a>
+        <a class="btn btn-primary btn-lg" href="http://127.0.0.1:5727/tutorials/mod-1/introduction_to_r.html" role="button">Get Started with Tutorials</a>
         <a class="btn btn-success btn-lg" href="{{ url_for('exercises') }}" role="button">Try Exercises</a>
     </div>
 </div>
 
 <div class="container mt-5">
     <div class="row">
-        <div class="col-md-4">
+        <div class="hover-animation col-md-4">
             <div class="card mb-4 shadow-sm">
                 <div class="card-header">
                     <h4 class="my-0 font-weight-normal">Tutorials</h4>
                 </div>
                 <div class="card-body">
-                    <p class="card-text">Learn R programming through detailed tutorials covering various topics.</p>
-                    <a href="{{ url_for('tutorials') }}" class="btn btn-primary">View Tutorials</a>
+                    <p class="card-text">Learn R programming through detailed tutorials.</p>
+                    <a href="http://127.0.0.1:5727/tutorials/mod-1/introduction_to_r.html" class="btn btn-primary">View Tutorials</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="hover-animation col-md-4">
             <div class="card mb-4 shadow-sm">
                 <div class="card-header">
                     <h4 class="my-0 font-weight-normal">Exercises</h4>
@@ -35,14 +35,14 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="hover-animation col-md-4">
             <div class="card mb-4 shadow-sm">
                 <div class="card-header">
                     <h4 class="my-0 font-weight-normal">AI Integration</h4>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Enhance your learning experience with our AI-powered chatbot.</p>
-                    <a href="{{ url_for('ai_integration') }}" class="btn btn-info">Explore AI Integration</a>
+                    <a href="{{ url_for('ai_integration') }}" class="btn btn-info text-white">Explore AI Integration</a>
                 </div>
             </div>
         </div>
