@@ -1,0 +1,84 @@
+<div class="card mb-3">
+  <div class="card-header bg-info text-white">
+    <h2>R Data Frames</h2>
+  </div>
+  <div class="card-body">
+    <h3>Data Frames</h3>
+    <p>Data Frames display data in a tabular format and can contain different data types across columns, but each column must have the same data type.</p>
+
+    <h3>Create a Data Frame</h3>
+    <pre><code class="language-r"># Create a data frame
+Data_Frame <- data.frame(
+  Training = c("Strength", "Stamina", "Other"),
+  Pulse = c(100, 150, 120),
+  Duration = c(60, 30, 45)
+)
+
+# Print the data frame
+Data_Frame</code></pre>
+
+    <h3>Summarize the Data</h3>
+    <p>Use <code>summary()</code> to summarize the data:</p>
+    <pre><code class="language-r">summary(Data_Frame)</code></pre>
+
+    <h3>Access Items</h3>
+    <pre><code class="language-r">Data_Frame[1]             # Access first column
+Data_Frame[["Training"]] # Access by column name
+Data_Frame$Training       # Access using $</code></pre>
+
+    <h3>Add Rows</h3>
+    <pre><code class="language-r"># Add a new row
+New_row_DF <- rbind(Data_Frame, c("Strength", 110, 110))
+New_row_DF</code></pre>
+
+    <h3>Add Columns</h3>
+    <pre><code class="language-r"># Add a new column
+New_col_DF <- cbind(Data_Frame, Steps = c(1000, 6000, 2000))
+New_col_DF</code></pre>
+
+    <h3>Remove Rows and Columns</h3>
+    <pre><code class="language-r"># Remove first row and column
+Data_Frame_New <- Data_Frame[-c(1), -c(1)]
+Data_Frame_New</code></pre>
+
+    <h3>Amount of Rows and Columns</h3>
+    <pre><code class="language-r">dim(Data_Frame)  # Rows and columns
+ncol(Data_Frame) # Number of columns
+nrow(Data_Frame) # Number of rows</code></pre>
+
+    <h3>Data Frame Length</h3>
+    <pre><code class="language-r">length(Data_Frame) # Similar to ncol()</code></pre>
+
+    <h3>Combining Data Frames</h3>
+    <p>Combine vertically using <code>rbind()</code>:</p>
+    <pre><code class="language-r">Data_Frame1 <- data.frame(
+  Training = c("Strength", "Stamina", "Other"),
+  Pulse = c(100, 150, 120),
+  Duration = c(60, 30, 45)
+)
+
+Data_Frame2 <- data.frame(
+  Training = c("Stamina", "Stamina", "Strength"),
+  Pulse = c(140, 150, 160),
+  Duration = c(30, 30, 20)
+)
+
+New_Data_Frame <- rbind(Data_Frame1, Data_Frame2)
+New_Data_Frame</code></pre>
+
+    <p>Combine horizontally using <code>cbind()</code>:</p>
+    <pre><code class="language-r">Data_Frame3 <- data.frame(
+  Training = c("Strength", "Stamina", "Other"),
+  Pulse = c(100, 150, 120),
+  Duration = c(60, 30, 45)
+)
+
+Data_Frame4 <- data.frame(
+  Steps = c(3000, 6000, 2000),
+  Calories = c(300, 400, 300)
+)
+
+New_Data_Frame1 <- cbind(Data_Frame3, Data_Frame4)
+New_Data_Frame1</code></pre>
+  </div>
+</div>
