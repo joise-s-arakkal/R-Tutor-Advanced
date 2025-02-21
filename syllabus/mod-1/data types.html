@@ -1,0 +1,51 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Data Types</h2>
+    </div>
+    <div class="card-body">
+        <h3>Data Types</h3>
+        <p>In programming, data type is an important concept. Variables can store data of different types, and different types can do different things.</p>
+        <p>In R, variables do not need to be declared with any particular type, and can even change type after they have been set:</p>
+        <pre><code class="language-r">my_var <- 30 # my_var is type of numeric
+my_var <- "Sally" # my_var is now of type character (aka string)</code></pre>
+       
+        <p>R has a variety of data types and object classes. You will learn much more about these as you continue to get to know R.</p>
+
+        <h3>Basic Data Types</h3>
+        <p>Basic data types in R can be divided into the following types:</p>
+        <ul>
+            <li><b>numeric</b> - (10.5, 55, 787)</li>
+            <li><b>integer</b> - (1L, 55L, 100L, where the letter "L" declares this as an integer)</li>
+            <li><b>complex</b> - (9 + 3i, where "i" is the imaginary part)</li>
+            <li><b>character</b> (a.k.a. string) - ("k", "R is exciting", "FALSE", "11.5")</li>
+            <li><b>logical</b> (a.k.a. boolean) - (TRUE or FALSE)</li>
+        </ul>
+
+        <h3>Check Data Types</h3>
+        <p>We can use the <code>class()</code> function to check the data type of a variable:</p>
+        <pre><code class="language-r"># numeric
+x <- 10.5
+class(x)
+
+# integer
+x <- 1000L
+class(x)
+
+# complex
+x <- 9i + 3
+class(x)
+
+# character/string
+x <- "R is exciting"
+class(x)
+
+# logical/boolean
+x <- TRUE
+class(x)</code></pre>
+
+        <div class="mt-4">
+            <a href="https://www.r-project.org/" class="btn btn-success">Learn More</a>
+            <a href="https://cran.r-project.org/" class="btn btn-primary">Download R</a>
+        </div>
+    </div>
+</div>
