@@ -1,0 +1,53 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Function Recursion</h2>
+    </div>
+    <div class="card-body">
+        <h3>Recursion</h3>
+        <p>R also supports <strong>function recursion</strong>, which means a defined function can call itself.</p>
+        <p>Recursion is a common mathematical and programming concept. It allows a function to call itself, enabling the function to loop through data to reach a result. This technique can be highly efficient and mathematically elegant when used correctly.</p>
+        <p><strong>Note:</strong> Be careful with recursion—it can lead to infinite loops or excessive memory and processor usage if not properly structured.</p>
+
+        <h3>Example: Recursive Function</h3>
+        <p>In the following example, <code>tri_recursion()</code> is a function that calls itself. The function uses the variable <code>k</code>, which decrements by 1 with each recursive call. The recursion stops when <code>k</code> is no longer greater than 0.</p>
+        
+        <pre><code class="language-r">tri_recursion <- function(k) {
+  if (k > 0) {
+    result <- k + tri_recursion(k - 1)
+    print(result)
+  } else {
+    result = 0
+    return(result)
+  }
+}
+
+tri_recursion(6)</code></pre>
+
+        <h4>Example Explained</h4>
+        <ul>
+            <li><code>tri_recursion()</code> is defined to call itself recursively.</li>
+            <li>The variable <code>k</code> starts with the value 6 and decreases by 1 in each call.</li>
+            <li>The recursion ends when <code>k</code> is 0, returning 0 to terminate the loop.</li>
+            <li>Each recursive call returns the sum of <code>k</code> and the result of the next recursion.</li>
+            <li>The function prints the cumulative sum at each step.</li>
+        </ul>
+
+        <h4>Output:</h4>
+        <pre><code class="language-r">1
+3
+6
+10
+15
+21</code></pre>
+        
+        <h4>Why Use Recursion?</h4>
+        <p>Recursion is particularly useful when dealing with problems that can be broken down into smaller, similar subproblems—like factorial calculations, Fibonacci sequences, and tree traversals.</p>
+
+        <h4>Best Practices:</h4>
+        <ul>
+            <li>Always ensure there is a <strong>base case</strong> to prevent infinite recursion.</li>
+            <li>Use recursion only when the problem naturally fits a recursive solution.</li>
+            <li>Test and debug carefully, as recursive logic can be tricky for beginners.</li>
+        </ul>
+    </div>
+</div>

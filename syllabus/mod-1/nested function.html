@@ -1,0 +1,50 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Nested Functions</h2>
+    </div>
+    <div class="card-body">
+        <h3>Nested Functions</h3>
+        <p>There are two ways to create a nested function:</p>
+        <ol>
+            <li>Call a function within another function.</li>
+            <li>Write a function within a function.</li>
+        </ol>
+
+        <h4>Example: Call a function within another function</h4>
+        <pre><code class="language-r">Nested_function <- function(x, y) {
+  a <- x + y
+  return(a)
+}
+
+Nested_function(Nested_function(2,2), Nested_function(3,3))
+</code></pre>
+        <p><strong>Example Explained:</strong></p>
+        <ul>
+            <li>The function instructs <code>x</code> to add <code>y</code>.</li>
+            <li>The first input <code>Nested_function(2,2)</code> acts as "x" of the main function.</li>
+            <li>The second input <code>Nested_function(3,3)</code> acts as "y" of the main function.</li>
+            <li>The output is: <code>(2+2) + (3+3) = 10</code>.</li>
+        </ul>
+
+        <h4>Example: Write a function within a function</h4>
+        <pre><code class="language-r">Outer_func <- function(x) {
+  Inner_func <- function(y) {
+    a <- x + y
+    return(a)
+  }
+  return (Inner_func)
+}
+
+output <- Outer_func(3) # Call the Outer_func
+output(5)
+</code></pre>
+        <p><strong>Example Explained:</strong></p>
+        <ul>
+            <li><code>Inner_func</code> is defined inside <code>Outer_func</code> and cannot be called directly.</li>
+            <li>You must first call <code>Outer_func</code> to retrieve <code>Inner_func</code>.</li>
+            <li>A new variable, <code>output</code>, is created with a value of 3.</li>
+            <li>Calling <code>output(5)</code> executes the inner function with <code>y = 5</code>.</li>
+            <li>The output is: <code>3 + 5 = 8</code>.</li>
+        </ul>
+    </div>
+</div>

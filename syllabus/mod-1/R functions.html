@@ -1,0 +1,69 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Functions</h2>
+    </div>
+    <div class="card-body">
+        <h3>What is a Function?</h3>
+        <p>A function is a block of code that runs only when it is called. You can pass data (parameters) into a function, and it can return data as a result.</p>
+
+        <h3>Creating a Function</h3>
+        <p>Use the <code>function()</code> keyword to create a function:</p>
+        <pre><code class="language-r">my_function <- function() { 
+  print("Hello World!")
+}</code></pre>
+
+        <h3>Calling a Function</h3>
+        <p>Call a function using its name followed by parentheses:</p>
+        <pre><code class="language-r">my_function()  # Calls the function named my_function</code></pre>
+
+        <h3>Arguments</h3>
+        <p>Functions can take arguments (parameters) inside the parentheses. Separate multiple arguments with commas:</p>
+        <pre><code class="language-r">my_function <- function(fname) {
+  paste(fname, "Griffin")
+}
+
+my_function("Peter")
+my_function("Lois")
+my_function("Stewie")</code></pre>
+
+        <h4>Parameters vs. Arguments</h4>
+        <ul>
+            <li><strong>Parameter:</strong> Variable in the function definition.</li>
+            <li><strong>Argument:</strong> Value passed to the function when it is called.</li>
+        </ul>
+
+        <h3>Number of Arguments</h3>
+        <p>Functions must be called with the correct number of arguments:</p>
+        <pre><code class="language-r">my_function <- function(fname, lname) {
+  paste(fname, lname)
+}
+
+my_function("Peter", "Griffin")  # Correct
+my_function("Peter")              # Error: missing argument</code></pre>
+
+        <h3>Default Parameter Value</h3>
+        <p>You can set a default value for parameters. If no argument is provided, the default value is used:</p>
+        <pre><code class="language-r">my_function <- function(country = "Norway") {
+  paste("I am from", country)
+}
+
+my_function("Sweden")
+my_function()  # Uses default value "Norway"
+my_function("USA")</code></pre>
+
+        <h3>Return Values</h3>
+        <p>Use <code>return()</code> to return a result from a function:</p>
+        <pre><code class="language-r">my_function <- function(x) {
+  return(5 * x)
+}
+
+print(my_function(3))  # 15
+print(my_function(5))  # 25
+print(my_function(9))  # 45</code></pre>
+
+        <div class="mt-4">
+            <a href="https://www.r-project.org/" class="btn btn-success" target="_blank">Learn More</a>
+            <a href="https://cran.r-project.org/" class="btn btn-primary" target="_blank">Download R</a>
+        </div>
+    </div>
+</div>

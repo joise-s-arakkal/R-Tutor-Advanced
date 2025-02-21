@@ -1,0 +1,80 @@
+<div class="card mb-3">
+  <div class="card-header bg-success text-white">
+    <h2>R Arrays</h2>
+  </div>
+  <div class="card-body">
+    <h3>Arrays</h3>
+    <p>Compared to matrices, arrays can have more than two dimensions.</p>
+    <p>We can use the <code>array()</code> function to create an array, and the <code>dim</code> parameter to specify the dimensions:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r"># An array with one dimension with values ranging from 1 to 24
+thisarray <- c(1:24)
+thisarray
+
+# An array with more than one dimension
+multiarray <- array(thisarray, dim = c(4, 3, 2))
+multiarray</code></pre>
+
+    <h4>Example Explained</h4>
+    <p>In the example above, we create an array with the values 1 to 24.</p>
+    <p><strong>How does <code>dim = c(4, 3, 2)</code> work?</strong></p>
+    <ul>
+      <li>The first number (4) specifies the number of rows.</li>
+      <li>The second number (3) specifies the number of columns.</li>
+      <li>The third number (2) specifies how many dimensions (matrices) we want.</li>
+    </ul>
+    <p><strong>Note:</strong> Arrays can only have one data type.</p>
+
+    <h3>Access Array Items</h3>
+    <p>You can access the array elements by referring to the index position using the <code>[]</code> brackets:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r">thisarray <- c(1:24)
+multiarray <- array(thisarray, dim = c(4, 3, 2))
+
+multiarray[2, 3, 2]</code></pre>
+    <p>The syntax is: <code>array[row position, column position, matrix level]</code></p>
+
+    <h4>Access Rows and Columns</h4>
+    <pre><code class="language-r"># Access all items from the first row of matrix one
+multiarray[c(1), , 1]
+
+# Access all items from the first column of matrix one
+multiarray[, c(1), 1]</code></pre>
+    <ul>
+      <li>A comma before <code>c()</code> means accessing a column.</li>
+      <li>A comma after <code>c()</code> means accessing a row.</li>
+    </ul>
+
+    <h3>Check if an Item Exists</h3>
+    <p>Use the <code>%in%</code> operator to check if a value is present in the array:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r">thisarray <- c(1:24)
+multiarray <- array(thisarray, dim = c(4, 3, 2))
+
+2 %in% multiarray</code></pre>
+
+    <h3>Amount of Rows and Columns</h3>
+    <p>Use the <code>dim()</code> function to find the dimensions of an array:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r">dim(multiarray)</code></pre>
+
+    <h3>Array Length</h3>
+    <p>Use the <code>length()</code> function to find the total number of elements in an array:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r">length(multiarray)</code></pre>
+
+    <h3>Loop Through an Array</h3>
+    <p>You can iterate through the array items using a <code>for</code> loop:</p>
+
+    <h4>Example</h4>
+    <pre><code class="language-r">for (x in multiarray) {
+  print(x)
+}</code></pre>
+
+  </div>
+</div>

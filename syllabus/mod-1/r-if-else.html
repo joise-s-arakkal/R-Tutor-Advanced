@@ -1,0 +1,81 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R If ... Else</h2>
+    </div>
+    <div class="card-body">
+        <h3>Conditions and If Statements</h3>
+        <p>R supports the usual logical conditions from mathematics:</p>
+        <table class="table table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th>Operator</th>
+                    <th>Name</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>==</td><td>Equal</td><td>x == y</td></tr>
+                <tr><td>!=</td><td>Not equal</td><td>x != y</td></tr>
+                <tr><td>></td><td>Greater than</td><td>x > y</td></tr>
+                <tr><td><</td><td>Less than</td><td>x < y</td></tr>
+                <tr><td>>=</td><td>Greater than or equal to</td><td>x >= y</td></tr>
+                <tr><td><=</td><td>Less than or equal to</td><td>x <= y</td></tr>
+            </tbody>
+        </table>
+        <p>These conditions can be used in several ways, most commonly in "if statements" and loops.</p>
+
+        <h3>The if Statement</h3>
+        <p>An "if statement" is written with the <code>if</code> keyword, specifying a block of code to be executed if a condition is <strong>TRUE</strong>:</p>
+        <pre><code class="language-r">a <- 33
+b <- 200
+
+if (b > a) {
+  print("b is greater than a")
+}</code></pre>
+        <p>In this example, <code>a</code> and <code>b</code> are used in the <code>if</code> statement to check if <code>b</code> is greater than <code>a</code>. Since <code>b</code> (200) is greater than <code>a</code> (33), it prints "b is greater than a".</p>
+        <p><strong>Note:</strong> R uses curly brackets <code>{ }</code> to define code scope.</p>
+
+        <h3>Else If</h3>
+        <p>The <code>else if</code> keyword checks another condition if the previous one is not true:</p>
+        <pre><code class="language-r">a <- 33
+b <- 33
+
+if (b > a) {
+  print("b is greater than a")
+} else if (a == b) {
+  print("a and b are equal")
+}</code></pre>
+        <p>Here, since <code>a</code> equals <code>b</code>, the first condition fails, but <code>else if</code> succeeds, printing "a and b are equal".</p>
+
+        <h3>If Else</h3>
+        <p>The <code>else</code> keyword executes code if none of the previous conditions are true:</p>
+        <pre><code class="language-r">a <- 200
+b <- 33
+
+if (b > a) {
+  print("b is greater than a")
+} else if (a == b) {
+  print("a and b are equal")
+} else {
+  print("a is greater than b")
+}</code></pre>
+        <p>In this example, since <code>a</code> (200) is greater than <code>b</code> (33), the <code>else</code> block executes, printing "a is greater than b".</p>
+
+        <h3>Using else without else if</h3>
+        <p>You can use <code>else</code> without <code>else if</code> to handle all remaining cases:</p>
+        <pre><code class="language-r">a <- 200
+b <- 33
+
+if (b > a) {
+  print("b is greater than a")
+} else {
+  print("b is not greater than a")
+}</code></pre>
+        <p>Since <code>b</code> is not greater than <code>a</code>, it prints "b is not greater than a".</p>
+
+        <div class="mt-4">
+            <a href="https://www.r-project.org/" class="btn btn-success" target="_blank">Learn More</a>
+            <a href="https://cran.r-project.org/" class="btn btn-primary" target="_blank">Download R</a>
+        </div>
+    </div>
+</div>

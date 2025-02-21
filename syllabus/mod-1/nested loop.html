@@ -1,0 +1,47 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Nested Loops</h2>
+    </div>
+    <div class="card-body">
+        <h3>Nested Loops</h3>
+        <p>It is possible to place a loop inside another loop. This is known as a <strong>nested loop</strong>. Nested loops are useful for iterating over multi-dimensional data structures or performing combinations of different sequences.</p>
+
+        <h3>Example</h3>
+        <p>Print the adjective of each fruit in a list:</p>
+        <pre><code class="language-r">adj <- list("red", "big", "tasty")
+
+fruits <- list("apple", "banana", "cherry")
+
+for (x in adj) {
+  for (y in fruits) {
+    print(paste(x, y))
+  }
+}</code></pre>
+
+        <h3>Example Explained</h3>
+        <ul>
+            <li>The outer <code>for</code> loop iterates through the list of adjectives.</li>
+            <li>The inner <code>for</code> loop iterates through the list of fruits for each adjective.</li>
+            <li><code>paste(x, y)</code> combines the current adjective and fruit into a single string.</li>
+        </ul>
+
+        <h3>Output</h3>
+        <pre><code class="language-r">[1] "red apple"
+[1] "red banana"
+[1] "red cherry"
+[1] "big apple"
+[1] "big banana"
+[1] "big cherry"
+[1] "tasty apple"
+[1] "tasty banana"
+[1] "tasty cherry"</code></pre>
+
+        <h3>Conclusion</h3>
+        <p>Nested loops allow you to pair elements from multiple lists or sequences. They are commonly used in tasks involving matrices, data frames, and other multi-dimensional structures.</p>
+
+        <div class="mt-4">
+            <a href="https://www.r-project.org/" class="btn btn-success" target="_blank">Learn More</a>
+            <a href="https://cran.r-project.org/" class="btn btn-primary" target="_blank">Download R</a>
+        </div>
+    </div>
+</div>

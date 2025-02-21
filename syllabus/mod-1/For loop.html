@@ -1,0 +1,67 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R For Loop</h2>
+    </div>
+    <div class="card-body">
+        <h3>For Loops</h3>
+        <p>A for loop is used for iterating over a sequence:</p>
+        <pre><code class="language-r">for (x in 1:10) {
+  print(x)
+}</code></pre>
+        <p>This is less like the <code>for</code> keyword in other programming languages and works more like an iterator method found in other object-oriented programming languages.</p>
+        <p>With the for loop, we can execute a set of statements once for each item in a vector, array, list, etc. You will learn about lists and vectors in a later chapter.</p>
+        
+        <h3>Example: Print every item in a list</h3>
+        <pre><code class="language-r">fruits <- list("apple", "banana", "cherry")
+
+for (x in fruits) {
+  print(x)
+}</code></pre>
+
+        <h3>Example: Print the number of dices</h3>
+        <pre><code class="language-r">dice <- c(1, 2, 3, 4, 5, 6)
+
+for (x in dice) {
+  print(x)
+}</code></pre>
+        <p>The for loop does not require an indexing variable to be set beforehand, unlike the while loop.</p>
+
+        <h3>Break</h3>
+        <p>With the <code>break</code> statement, we can stop the loop before it has looped through all the items:</p>
+        <pre><code class="language-r">fruits <- list("apple", "banana", "cherry")
+
+for (x in fruits) {
+  if (x == "cherry") {
+    break
+  }
+  print(x)
+}</code></pre>
+        <p>The loop stops at "cherry" because we use the <code>break</code> statement when <code>x == "cherry"</code>.</p>
+
+        <h3>Next</h3>
+        <p>With the <code>next</code> statement, we can skip an iteration without terminating the loop:</p>
+        <pre><code class="language-r">fruits <- list("apple", "banana", "cherry")
+
+for (x in fruits) {
+  if (x == "banana") {
+    next
+  }
+  print(x)
+}</code></pre>
+        <p>When the loop encounters "banana", it skips that iteration and continues.</p>
+
+        <h3>Yahtzee!</h3>
+        <p>To demonstrate a practical example, let us say we play a game of Yahtzee!</p>
+        <p>Print "Yahtzee!" if the dice number is 6:</p>
+        <pre><code class="language-r">dice <- 1:6
+
+for (x in dice) {
+  if (x == 6) {
+    print(paste("The dice number is", x, "Yahtzee!"))
+  } else {
+    print(paste("The dice number is", x, "Not Yahtzee"))
+  }
+}</code></pre>
+        <p>If the loop reaches the values from 1 to 5, it prints "Not Yahtzee" with the number. When it reaches 6, it prints "Yahtzee!" with the number.</p>
+    </div>
+</div>

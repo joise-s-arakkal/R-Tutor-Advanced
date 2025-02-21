@@ -1,0 +1,69 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R While Loop</h2>
+    </div>
+    <div class="card-body">
+        <h3>Loops</h3>
+        <p>Loops can execute a block of code as long as a specified condition is reached. They save time, reduce errors, and make code more readable. R has two loop commands:</p>
+        <ul>
+            <li>while loops</li>
+            <li>for loops</li>
+        </ul>
+
+        <h3>R While Loops</h3>
+        <p>With the <code>while</code> loop, you can execute a set of statements as long as a condition is <strong>TRUE</strong>:</p>
+
+        <h4>Example</h4>
+        <p>Print <code>i</code> as long as <code>i</code> is less than 6:</p>
+        <pre><code class="language-r">i <- 1
+while (i < 6) {
+  print(i)
+  i <- i + 1
+}</code></pre>
+        <p>The loop produces numbers from 1 to 5 and stops at 6 because <code>6 &lt; 6</code> is FALSE. Remember to increment <code>i</code> to avoid an infinite loop.</p>
+
+        <h3>Break Statement</h3>
+        <p>Use the <code>break</code> statement to stop the loop even if the condition is TRUE:</p>
+        <h4>Example</h4>
+        <p>Exit the loop if <code>i</code> equals 4:</p>
+        <pre><code class="language-r">i <- 1
+while (i < 6) {
+  print(i)
+  i <- i + 1
+  if (i == 4) {
+    break
+  }
+}</code></pre>
+        <p>The loop stops at 3 because it breaks when <code>i == 4</code>.</p>
+
+        <h3>Next Statement</h3>
+        <p>Use the <code>next</code> statement to skip an iteration without ending the loop:</p>
+        <h4>Example</h4>
+        <p>Skip the value of 3:</p>
+        <pre><code class="language-r">i <- 0
+while (i < 6) {
+  i <- i + 1
+  if (i == 3) {
+    next
+  }
+  print(i)
+}</code></pre>
+        <p>When the loop reaches 3, it skips printing it and continues to the next iteration.</p>
+
+        <h3>Yahtzee! Example</h3>
+        <p>Combining <code>if..else</code> with a <code>while</code> loop to simulate a dice roll:</p>
+        <h4>Example</h4>
+        <p>Print "Yahtzee!" if the dice number is 6:</p>
+        <pre><code class="language-r">dice <- 1
+while (dice <= 6) {
+  if (dice < 6) {
+    print("No Yahtzee")
+  } else {
+    print("Yahtzee!")
+  }
+  dice <- dice + 1
+}</code></pre>
+        <p>The loop prints "No Yahtzee" for numbers 1 to 5 and "Yahtzee!" when it reaches 6.</p>
+
+    </div>
+</div>

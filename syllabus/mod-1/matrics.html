@@ -1,0 +1,82 @@
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">
+        <h2>R Matrices</h2>
+    </div>
+    <div class="card-body">
+        <h3>Introduction to Matrices</h3>
+        <p>A matrix is a two-dimensional data set with columns and rows. A column is a vertical representation of data, while a row is a horizontal representation of data.</p>
+
+        <h3>Create a Matrix</h3>
+        <p>You can create a matrix with the <code>matrix()</code> function. Specify the <code>nrow</code> and <code>ncol</code> parameters to set the number of rows and columns:</p>
+        <pre><code class="language-r"># Create a matrix
+thismatrix <- matrix(c(1,2,3,4,5,6), nrow = 3, ncol = 2)
+thismatrix</code></pre>
+        <p><strong>Note:</strong> Use the <code>c()</code> function to concatenate items.</p>
+
+        <h3>Create a Matrix with Strings</h3>
+        <pre><code class="language-r">thismatrix <- matrix(c("apple", "banana", "cherry", "orange"), nrow = 2, ncol = 2)
+thismatrix</code></pre>
+
+        <h3>Access Matrix Items</h3>
+        <p>Access items using <code>[ ]</code> brackets:</p>
+        <ul>
+            <li>Single item: <code>thismatrix[1, 2]</code></li>
+            <li>Whole row: <code>thismatrix[2, ]</code></li>
+            <li>Whole column: <code>thismatrix[, 2]</code></li>
+        </ul>
+
+        <h3>Access Multiple Rows and Columns</h3>
+        <pre><code class="language-r"># Access multiple rows
+thismatrix[c(1, 2), ]
+
+# Access multiple columns
+thismatrix[, c(1, 2)]</code></pre>
+
+        <h3>Add Rows and Columns</h3>
+        <p>Use <code>cbind()</code> to add columns:</p>
+        <pre><code class="language-r">newmatrix <- cbind(thismatrix, c("strawberry", "blueberry"))
+newmatrix</code></pre>
+        <p>Use <code>rbind()</code> to add rows:</p>
+        <pre><code class="language-r">newmatrix <- rbind(thismatrix, c("raspberry", "melon"))
+newmatrix</code></pre>
+
+        <h3>Remove Rows and Columns</h3>
+        <pre><code class="language-r"># Remove first row and first column
+thismatrix <- thismatrix[-c(1), -c(1)]
+thismatrix</code></pre>
+
+        <h3>Check Item Existence</h3>
+        <pre><code class="language-r">"apple" %in% thismatrix</code></pre>
+
+        <h3>Number of Rows and Columns</h3>
+        <pre><code class="language-r">dim(thismatrix)</code></pre>
+
+        <h3>Matrix Length</h3>
+        <pre><code class="language-r">length(thismatrix)</code></pre>
+        <p><strong>Note:</strong> Total cells = rows × columns.</p>
+
+        <h3>Loop Through a Matrix</h3>
+        <pre><code class="language-r">for (rows in 1:nrow(thismatrix)) {
+  for (columns in 1:ncol(thismatrix)) {
+    print(thismatrix[rows, columns])
+  }
+}</code></pre>
+
+        <h3>Combine Two Matrices</h3>
+        <pre><code class="language-r">Matrix1 <- matrix(c("apple", "banana", "cherry", "grape"), nrow = 2, ncol = 2)
+Matrix2 <- matrix(c("orange", "mango", "pineapple", "watermelon"), nrow = 2, ncol = 2)
+
+# Combine as rows
+Matrix_Combined <- rbind(Matrix1, Matrix2)
+Matrix_Combined
+
+# Combine as columns
+Matrix_Combined <- cbind(Matrix1, Matrix2)
+Matrix_Combined</code></pre>
+
+        <div class="mt-4">
+            <a href="https://www.r-project.org/" class="btn btn-success" target="_blank">Learn More</a>
+            <a href="https://cran.r-project.org/" class="btn btn-primary" target="_blank">Download R</a>
+        </div>
+    </div>
+</div>
