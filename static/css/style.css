@@ -39,19 +39,81 @@ h1, h2, h3 {
 }
 
 button {
-    background-color: #4CAF50;
+    background-color: rgb(150, 60, 255);
     color: white;
     padding: 10px 20px;
     border: none;
     cursor: pointer;
+    border-radius: 5px;
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: rgb(119, 0, 255);
 }
 
 .card-header {
     font-weight: bold;
+    background-color: #28a745;
+    color: white;
+    padding: 10px;
+    border-radius: 5px 5px 0 0;
+}
+
+.hover-animation{
+    transition: 0.5s
+}
+.hover-animation:hover{
+    transform: scale(1.1);
+}
+
+.card-body {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+}
+
+#exercise-content {
+    margin-top: 20px;
+}
+
+#questions-container {
+    margin-bottom: 20px;
+}
+
+#questions-container > div {
+    margin-bottom: 15px;
+    padding: 50px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#questions-container .form-check-label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#questions-container input[type="radio"] {
+    margin-right: 10px;
+}
+
+#questions-container input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.bg-success {
+    background-color: #d4edda !important;
+    border-color: #c3e6cb !important;
+}
+
+.bg-danger {
+    background-color: #f8d7da !important;
+    border-color: #f5c6cb !important;
 }
 
 .progress {
@@ -81,7 +143,7 @@ button:hover {
     position: fixed;
     bottom: 60px;
     right: 20px;
-    width: 300px;
+    width: 400px;
     background-color: #fff;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -90,6 +152,7 @@ button:hover {
     flex-direction: column;
     align-items: flex-end;
 }
+
 .ai-assistant-box{
     position: fixed;
     bottom: 0;
@@ -124,7 +187,7 @@ button:hover {
 }
 
 .ai-btn {
-    background-color: #4CAF50;
+    background-color: rgb(150, 60, 255);
     color: white;
     border: none;
     cursor: pointer;
@@ -132,13 +195,13 @@ button:hover {
 }
 
 .ai-btn:hover {
-    background-color: #45a049;
+    background-color: rgb(119, 0, 255);
 }
 
 .ai-toggle-btn {
     margin-bottom: 10px;
-    border-radius: 50%;
-
+    border-radius: 5px;
+    background-color: rgb(150, 60, 255);
 }
 
 .message.user-message {
