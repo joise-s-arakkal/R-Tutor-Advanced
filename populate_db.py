@@ -66,3 +66,11 @@ if __name__ == '__main__':
         options=None,
         answer='length(v)'
     )
+    
+    insert_question(
+        module='mod-1',
+        question='What function is used to read a CSV file in R?',
+        type='mcq',
+        options=[{'option': 'read.csv()'}, {'option': 'load.csv()'}, {'option': 'csv.read()'}, {'option': 'import.csv()'}],
+        answer='read.csv()'
+    )
