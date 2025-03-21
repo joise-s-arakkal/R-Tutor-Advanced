@@ -1,6 +1,7 @@
 import json
-from flask import Flask, render_template, request, jsonify, send_from_directory
-from flask_socketio import SocketIO, emit
+import requests
+from flask import Flask, render_template, request, jsonify, Response
+#from flask_socketio import SocketIO, emit
 import os
 import io
 import sqlite3
@@ -9,14 +10,36 @@ import rpy2.robjects as robjects
 import subprocess
 import sys
 
+OLLAMA_API_URL = "http://localhost:11434/v1/chat/completions"
+
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
-socketio = SocketIO(app, cors_allowed_origins="*")
+#socketio = SocketIO(app, cors_allowed_origins="*")
 
 def get_db_connection():
     conn = sqlite3.connect('exercises.db')
     conn.row_factory = sqlite3.Row
     return conn
+
+def stream_ollama_response(message):
+    process = subprocess.Popen(
+        ["python", "ollama_service.py", message],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True
+    )
+    
+    while True:
+        output = process.stdout.readline()
+        if output == "" and process.poll() is not None:
+            break
+        if output:
+            try:
+                json_data = json.loads(output.strip())
+                content = json_data.get("data", "")
+                yield f"data: {content}\n\n"
+            except json.JSONDecodeError:
+                continue
 
 @app.route('/')
 def home():
@@ -76,46 +99,22 @@ def run_r_code():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-@app.route('/ai-explain-code', methods=['POST'])
+@app.route('/ai-explain-code', methods=['GET'])
 def ai_explain_code():
-    data = request.get_json()
-    code = data.get('code', '')
-    
+    code = request.args.get("code")
+
     if not code:
         return jsonify({'error': 'No code provided'}), 400
-    
-    try:
-        # Run the AI explanation in a subprocess
-        process = subprocess.Popen(['python', 'ai_response.py', f'R code:\n{code}\n'+"Explain the R program given to you"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        output, error = process.communicate()
-        
-        if process.returncode != 0:
-            raise Exception(error)
-        
-        return jsonify({'explanation': output.strip()})
-    
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
 
-@socketio.on('send_message')
-def handle_send_message(data):
-    user_input = data['user_input']
+    return Response(stream_ollama_response(f"Explain the following R program in short:\n {code} \n"), mimetype='text/event-stream')
+
+
+@app.route('/send_message', methods=['GET'])
+def handle_send_message():
+    user_input = request.args.get("user_input")
     print(f"User input received: {user_input}")
     
-    # Run the AI response in a subprocess
-    process = subprocess.Popen(['python', 'ai_response.py', user_input], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    
-    while True:
-        output = process.stdout.readline()
-        if output == '' and process.poll() is not None:
-            break
-        if output:
-            emit('receive_message', {'message': output}, broadcast=False)
-    
-    rc = process.poll()
-    if rc != 0:
-        error_output = process.stderr.read()
-        emit('receive_message', {'message': f"Error: {error_output}"}, broadcast=False)
+    return Response(stream_ollama_response(f"{user_input}\n You are R program Teacher. Answer in short"), mimetype='text/event-stream')
 
 @app.route('/r_integration')
 def r_integration():
@@ -133,4 +132,4 @@ def load_lesson(lesson_path):
         return "Lesson not found", 404
     
 if __name__ == '__main__':
-    socketio.run(app, debug=True, port=5727)
+    app.run(debug=True, port=5000)
