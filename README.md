@@ -16,3 +16,9 @@
 | **Streaming Responses**      | Uses Server-Sent Events (SSE) to stream real-time responses from the Ollama service.          |
 
 
+## Screenshots
+
+|  |  |
+| ----- | ----- |
+| ![ss](/Screenshots/Capture1.PNG) | ![ss](/Screenshots/Capture2.PNG) |
+| ![ss](/Screenshots/Capture3.PNG) | ![ss](/Screenshots/Capture4.PNG) |
