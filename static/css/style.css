@@ -179,7 +179,8 @@ button:hover {
 
 .ai-form-control {
     flex: 1;
-    padding: 10px;
+    padding: 5px;
+    margin: 5px;
     border: 1px solid #ccc;
     border-right: none;
     border-radius: 5px 0 0 5px;
@@ -219,3 +220,4 @@ button:hover {
     margin-bottom: 5px;
     align-self: flex-start;
 }
+
