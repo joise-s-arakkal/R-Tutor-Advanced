@@ -14,7 +14,6 @@ OLLAMA_API_URL = "http://localhost:11434/v1/chat/completions"
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
-#socketio = SocketIO(app, cors_allowed_origins="*")
 
 def get_db_connection():
     conn = sqlite3.connect('exercises.db')
